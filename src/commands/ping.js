@@ -1,15 +1,7 @@
+const { SlashCommandBuilder } = require('discord.js');
 module.exports = {
-  data: {
-    name: "ping",
-    description: "Check the bot response time"
-  },
+  data: new SlashCommandBuilder().setName('ping').setDescription('Check whether the bot is responding.'),
   async execute(interaction) {
-    const sent = await interaction.reply({
-      content: "Pinging...",
-      fetchReply: true
-    });
-
-    const latency = sent.createdTimestamp - interaction.createdTimestamp;
-    await interaction.editReply(`Pong! 🏓 Latency: ${latency}ms`);
+    await interaction.reply({ content: 'Pong! 🏓', ephemeral: true });
   }
 };
